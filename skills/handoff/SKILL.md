@@ -12,7 +12,7 @@ never claim something was saved when the tool call failed or the connector is no
 ## At the start of a chat
 
 1. Call `palim_resume` with no arguments, before answering, unless the last thread is already
-   in your context (in Claude Code the `palim-hooks` plugin puts it there at session start).
+   in your context.
 2. If the thread fits the user's first message, continue from it without asking them to recap.
    If it does not fit, ignore it and do not mention it.
 3. For a substantial project, call `palim_get_brain` with no arguments to get the distilled
@@ -43,17 +43,17 @@ A handoff is written for a reader who has none of this chat. It contains:
 Rules for the call:
 
 - **One row per chat.** Reuse the same `session_id` for every checkpoint in this chat. In
-  Claude Code it is `claude-code-` followed by the client session id; when the session hook
-  named a checkpoint target, use exactly that one.
+  Claude Code it is `claude-code-` followed by the client session id. If a
+  checkpoint target is already named in your context, use exactly that one.
 - Pass `continues_from` with the `session_id` of the thread you resumed, so the chain between
   chats stays traceable.
 - Set `tool_source` to the client you are running in, and `project` when there is one.
 
-A durable fact or preference that is not tied to one thread ("we use pnpm", "answer in German")
+A durable fact or preference that is not tied to one thread ("we deploy on Fridays", "answer in German")
 goes to `palim_add_memory` instead.
 
 ## What not to store
 
-No passwords, API keys, tokens or payment data. No personal data about children, and no health
+No passwords, other secrets or payment data. No personal data about children, and no health
 records. If the user asks to store such data, say that Palim does not accept it and offer to
 store a version without it.
