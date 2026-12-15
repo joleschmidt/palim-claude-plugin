@@ -1,7 +1,7 @@
 {
   "name": "palim",
   "displayName": "Palim",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Hands your working state to the next AI session. A new chat starts where the last one stopped, with open items and decisions intact, across Claude Code, claude.ai, Cursor and ChatGPT.",
   "author": {
     "name": "Jan Ole Schmidt",
